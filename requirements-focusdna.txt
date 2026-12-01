@@ -1,0 +1,8 @@
+-r requirements.txt
+rdflib
+deap
+streamlit
+plotly
+networkx
+joblib
+pytest
