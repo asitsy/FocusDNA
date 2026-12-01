@@ -1,13 +1,55 @@
-# dla Python cache
-__pycache__/ 
-*.pyc
-
-# dla Jupyter
-.ipynb_checkpoints/ 
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Virtual environments
 venv/
+.venv/
+env/
 .env/
+.conda/
 
-.DS_Store 
-# bo tutaj pliki systemowe generowane przez macOS i nie są częścią projektu
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated ML artifacts
+artifacts/
+*.joblib
+*.pkl
+*.pickle
+
+# IDE
+.vscode/
+.idea/
+
+# Operating systems
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Logs
+*.log
+
+# Build files
+build/
+dist/
+*.egg-info/
