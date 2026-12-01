@@ -1,0 +1,183 @@
+@prefix fd: <https://example.org/focusdna#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fd:FocusDNA a owl:Ontology .
+
+fd:breaks_during_work a owl:DatatypeProperty ;
+    rdfs:domain fd:WorkHabits ;
+    rdfs:range xsd:integer .
+
+fd:coffee_consumption_per_day a owl:DatatypeProperty ;
+    rdfs:domain fd:Lifestyle ;
+    rdfs:range xsd:integer .
+
+fd:daily_social_media_time a owl:DatatypeProperty ;
+    rdfs:domain fd:DigitalHabits ;
+    rdfs:range xsd:double .
+
+fd:days_feeling_burnout_per_month a owl:DatatypeProperty ;
+    rdfs:domain fd:Lifestyle ;
+    rdfs:range xsd:integer .
+
+fd:description a owl:DatatypeProperty ;
+    rdfs:domain fd:Recommendation ;
+    rdfs:range xsd:string .
+
+fd:hasDigitalHabits a owl:ObjectProperty ;
+    rdfs:domain fd:UserProfile ;
+    rdfs:range fd:DigitalHabits .
+
+fd:hasLifestyle a owl:ObjectProperty ;
+    rdfs:domain fd:UserProfile ;
+    rdfs:range fd:Lifestyle .
+
+fd:hasWorkHabits a owl:ObjectProperty ;
+    rdfs:domain fd:UserProfile ;
+    rdfs:range fd:WorkHabits .
+
+fd:has_digital_wellbeing_enabled a owl:DatatypeProperty ;
+    rdfs:domain fd:DigitalHabits ;
+    rdfs:range xsd:boolean .
+
+fd:high_notifications a fd:ExpertRule ;
+    rdfs:label "high_notifications" ;
+    fd:ruleWeight 1 ;
+    fd:suggests fd:high_notifications_recommendation .
+
+fd:high_screen_time a fd:ExpertRule ;
+    rdfs:label "high_screen_time" ;
+    fd:ruleWeight 2 ;
+    fd:suggests fd:high_screen_time_recommendation .
+
+fd:high_social_media a fd:ExpertRule ;
+    rdfs:label "high_social_media" ;
+    fd:ruleWeight 2 ;
+    fd:suggests fd:high_social_media_recommendation .
+
+fd:high_stress a fd:ExpertRule ;
+    rdfs:label "high_stress" ;
+    fd:ruleWeight 3 ;
+    fd:suggests fd:high_stress_recommendation .
+
+fd:job_satisfaction_score a owl:DatatypeProperty ;
+    rdfs:domain fd:WorkHabits ;
+    rdfs:range xsd:double .
+
+fd:long_work a fd:ExpertRule ;
+    rdfs:label "long_work" ;
+    fd:ruleWeight 2 ;
+    fd:suggests fd:long_work_recommendation .
+
+fd:low_breaks a fd:ExpertRule ;
+    rdfs:label "low_breaks" ;
+    fd:ruleWeight 2 ;
+    fd:suggests fd:low_breaks_recommendation .
+
+fd:low_offline_time a fd:ExpertRule ;
+    rdfs:label "low_offline_time" ;
+    fd:ruleWeight 1 ;
+    fd:suggests fd:low_offline_time_recommendation .
+
+fd:low_sleep a fd:ExpertRule ;
+    rdfs:label "low_sleep" ;
+    fd:ruleWeight 3 ;
+    fd:suggests fd:low_sleep_recommendation .
+
+fd:number_of_notifications a owl:DatatypeProperty ;
+    rdfs:domain fd:DigitalHabits ;
+    rdfs:range xsd:integer .
+
+fd:riskLevel a owl:DatatypeProperty ;
+    rdfs:domain fd:UserProfile ;
+    rdfs:range xsd:string .
+
+fd:riskScore a owl:DatatypeProperty ;
+    rdfs:domain fd:UserProfile ;
+    rdfs:range xsd:double .
+
+fd:ruleWeight a owl:DatatypeProperty ;
+    rdfs:domain fd:ExpertRule ;
+    rdfs:range xsd:integer .
+
+fd:screen_time_before_sleep a owl:DatatypeProperty ;
+    rdfs:domain fd:DigitalHabits ;
+    rdfs:range xsd:double .
+
+fd:sleep_hours a owl:DatatypeProperty ;
+    rdfs:domain fd:Lifestyle ;
+    rdfs:range xsd:double .
+
+fd:stress_level a owl:DatatypeProperty ;
+    rdfs:domain fd:Lifestyle ;
+    rdfs:range xsd:double .
+
+fd:suggests a owl:ObjectProperty ;
+    rdfs:domain fd:ExpertRule ;
+    rdfs:range fd:Recommendation .
+
+fd:triggersRule a owl:ObjectProperty ;
+    rdfs:domain fd:UserProfile ;
+    rdfs:range fd:ExpertRule .
+
+fd:uses_focus_apps a owl:DatatypeProperty ;
+    rdfs:domain fd:DigitalHabits ;
+    rdfs:range xsd:boolean .
+
+fd:weekly_offline_hours a owl:DatatypeProperty ;
+    rdfs:domain fd:Lifestyle ;
+    rdfs:range xsd:double .
+
+fd:work_hours_per_day a owl:DatatypeProperty ;
+    rdfs:domain fd:WorkHabits ;
+    rdfs:range xsd:double .
+
+fd:high_notifications_recommendation a fd:Recommendation ;
+    fd:description "Reduce unnecessary notifications."^^xsd:string .
+
+fd:high_screen_time_recommendation a fd:Recommendation ;
+    fd:description "Reduce screen time before sleep."^^xsd:string .
+
+fd:high_social_media_recommendation a fd:Recommendation ;
+    fd:description "Consider reducing social media time."^^xsd:string .
+
+fd:high_stress_recommendation a fd:Recommendation ;
+    fd:description "Review your workload and stress factors."^^xsd:string .
+
+fd:long_work_recommendation a fd:Recommendation ;
+    fd:description "Review your daily working schedule."^^xsd:string .
+
+fd:low_breaks_recommendation a fd:Recommendation ;
+    fd:description "Introduce regular breaks during work."^^xsd:string .
+
+fd:low_offline_time_recommendation a fd:Recommendation ;
+    fd:description "Schedule more offline activities."^^xsd:string .
+
+fd:low_sleep_recommendation a fd:Recommendation ;
+    fd:description "Consider allowing more time for sleep."^^xsd:string .
+
+fd:HabitCategory a owl:Class ;
+    rdfs:label "HabitCategory" .
+
+fd:WorkHabits a owl:Class ;
+    rdfs:label "WorkHabits" ;
+    rdfs:subClassOf fd:HabitCategory .
+
+fd:DigitalHabits a owl:Class ;
+    rdfs:label "DigitalHabits" ;
+    rdfs:subClassOf fd:HabitCategory .
+
+fd:Lifestyle a owl:Class ;
+    rdfs:label "Lifestyle" ;
+    rdfs:subClassOf fd:HabitCategory .
+
+fd:UserProfile a owl:Class ;
+    rdfs:label "UserProfile" .
+
+fd:Recommendation a owl:Class ;
+    rdfs:label "Recommendation" .
+
+fd:ExpertRule a owl:Class ;
+    rdfs:label "ExpertRule" .
+

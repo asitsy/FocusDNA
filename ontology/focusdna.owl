@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:fd="https://example.org/focusdna#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/focusdna#has_digital_wellbeing_enabled">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#DigitalHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#Lifestyle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Lifestyle</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/focusdna#HabitCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#coffee_consumption_per_day">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#Lifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#daily_social_media_time">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#DigitalHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#work_hours_per_day">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#WorkHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#ruleWeight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#low_offline_time">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>low_offline_time</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#low_offline_time_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_notifications_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reduce unnecessary notifications.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#number_of_notifications">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#DigitalHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#low_breaks">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>low_breaks</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#low_breaks_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_screen_time">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>high_screen_time</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#high_screen_time_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_stress_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Review your workload and stress factors.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#hasDigitalHabits">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#UserProfile"/>
+    <rdfs:range rdf:resource="https://example.org/focusdna#DigitalHabits"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_stress">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>high_stress</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#high_stress_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#suggests">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:range rdf:resource="https://example.org/focusdna#Recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#breaks_during_work">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#WorkHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#low_sleep">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>low_sleep</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#low_sleep_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_notifications">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>high_notifications</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#high_notifications_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#long_work">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>long_work</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#long_work_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#hasWorkHabits">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#UserProfile"/>
+    <rdfs:range rdf:resource="https://example.org/focusdna#WorkHabits"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#screen_time_before_sleep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#DigitalHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#low_sleep_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consider allowing more time for sleep.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#triggersRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#UserProfile"/>
+    <rdfs:range rdf:resource="https://example.org/focusdna#ExpertRule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#long_work_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Review your daily working schedule.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_social_media">
+    <rdf:type rdf:resource="https://example.org/focusdna#ExpertRule"/>
+    <rdfs:label>high_social_media</rdfs:label>
+    <fd:ruleWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</fd:ruleWeight>
+    <fd:suggests rdf:resource="https://example.org/focusdna#high_social_media_recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#ExpertRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>ExpertRule</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#days_feeling_burnout_per_month">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#Lifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#low_breaks_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Introduce regular breaks during work.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#job_satisfaction_score">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#WorkHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#weekly_offline_hours">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#Lifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#DigitalHabits">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>DigitalHabits</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/focusdna#HabitCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#riskScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#UserProfile"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#hasLifestyle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#UserProfile"/>
+    <rdfs:range rdf:resource="https://example.org/focusdna#Lifestyle"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_screen_time_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reduce screen time before sleep.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#high_social_media_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consider reducing social media time.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#Recommendation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Recommendation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#uses_focus_apps">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#DigitalHabits"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#low_offline_time_recommendation">
+    <rdf:type rdf:resource="https://example.org/focusdna#Recommendation"/>
+    <fd:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Schedule more offline activities.</fd:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#FocusDNA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#sleep_hours">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#Lifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#stress_level">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#Lifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#UserProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>UserProfile</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#WorkHabits">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>WorkHabits</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/focusdna#HabitCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#riskLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/focusdna#UserProfile"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/focusdna#HabitCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>HabitCategory</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>
