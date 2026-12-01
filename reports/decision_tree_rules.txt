@@ -1,0 +1,22 @@
+|--- job_satisfaction_score <= 4.57
+|   |--- job_satisfaction_score <= 3.12
+|   |   |--- job_satisfaction_score <= 2.03
+|   |   |   |--- class: 0
+|   |   |--- job_satisfaction_score >  2.03
+|   |   |   |--- class: 0
+|   |--- job_satisfaction_score >  3.12
+|   |   |--- job_satisfaction_score <= 4.01
+|   |   |   |--- class: 1
+|   |   |--- job_satisfaction_score >  4.01
+|   |   |   |--- class: 1
+|--- job_satisfaction_score >  4.57
+|   |--- job_satisfaction_score <= 6.32
+|   |   |--- job_satisfaction_score <= 5.02
+|   |   |   |--- class: 1
+|   |   |--- job_satisfaction_score >  5.02
+|   |   |   |--- class: 1
+|   |--- job_satisfaction_score >  6.32
+|   |   |--- job_satisfaction_score <= 7.47
+|   |   |   |--- class: 2
+|   |   |--- job_satisfaction_score >  7.47
+|   |   |   |--- class: 2

@@ -1,0 +1,24 @@
+{
+    "knn": {
+        "accuracy": 0.670707436222182,
+        "precision_macro": 0.7131837234555549,
+        "recall_macro": 0.6316069758774322,
+        "f1_macro": 0.6553157216988793,
+        "best_params": {
+            "classifier__n_neighbors": 15,
+            "classifier__p": 1,
+            "classifier__weights": "distance"
+        }
+    },
+    "decision_tree": {
+        "accuracy": 0.7204631807490501,
+        "precision_macro": 0.7426159249060319,
+        "recall_macro": 0.7074791485591513,
+        "f1_macro": 0.7183421879132311,
+        "best_params": {
+            "classifier__criterion": "entropy",
+            "classifier__max_depth": 3,
+            "classifier__min_samples_leaf": 5
+        }
+    }
+}
