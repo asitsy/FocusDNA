@@ -1,0 +1,330 @@
+{
+    "original_profile": {
+        "daily_social_media_time": 4.5,
+        "number_of_notifications": 70,
+        "work_hours_per_day": 9,
+        "stress_level": 8,
+        "sleep_hours": 5.5,
+        "screen_time_before_sleep": 2,
+        "breaks_during_work": 2,
+        "uses_focus_apps": false,
+        "has_digital_wellbeing_enabled": false,
+        "coffee_consumption_per_day": 3,
+        "days_feeling_burnout_per_month": 15,
+        "weekly_offline_hours": 8,
+        "job_satisfaction_score": 5
+    },
+    "optimized_profile": {
+        "daily_social_media_time": 3.97,
+        "number_of_notifications": 64,
+        "work_hours_per_day": 9,
+        "stress_level": 8,
+        "sleep_hours": 7.0,
+        "screen_time_before_sleep": 1.49,
+        "breaks_during_work": 3,
+        "uses_focus_apps": false,
+        "has_digital_wellbeing_enabled": false,
+        "coffee_consumption_per_day": 3,
+        "days_feeling_burnout_per_month": 15,
+        "weekly_offline_hours": 8.26,
+        "job_satisfaction_score": 5
+    },
+    "before": {
+        "fitness": 0.310512621789194,
+        "productivity_score": 0.4862710363153233,
+        "risk_score": 93.75,
+        "change_penalty": 0.0
+    },
+    "after": {
+        "fitness": 0.4876780947534474,
+        "productivity_score": 0.4862710363153233,
+        "risk_score": 31.25,
+        "change_penalty": 0.10334527035746548
+    },
+    "changes": [
+        {
+            "feature": "daily_social_media_time",
+            "before": 4.5,
+            "after": 3.97,
+            "difference": -0.53
+        },
+        {
+            "feature": "number_of_notifications",
+            "before": 70,
+            "after": 64,
+            "difference": -6
+        },
+        {
+            "feature": "sleep_hours",
+            "before": 5.5,
+            "after": 7.0,
+            "difference": 1.5
+        },
+        {
+            "feature": "screen_time_before_sleep",
+            "before": 2,
+            "after": 1.49,
+            "difference": -0.51
+        },
+        {
+            "feature": "breaks_during_work",
+            "before": 2,
+            "after": 3,
+            "difference": 1
+        },
+        {
+            "feature": "weekly_offline_hours",
+            "before": 8,
+            "after": 8.26,
+            "difference": 0.26
+        }
+    ],
+    "history": [
+        {
+            "generation": 0,
+            "average": 0.36096763332294024,
+            "maximum": 0.43358663133881326,
+            "minimum": 0.2904103827906135
+        },
+        {
+            "generation": 1,
+            "average": 0.39366862699954364,
+            "maximum": 0.4781369281513052,
+            "minimum": 0.3144568081358194
+        },
+        {
+            "generation": 2,
+            "average": 0.4219065649592803,
+            "maximum": 0.4781369281513052,
+            "minimum": 0.35804569057226276
+        },
+        {
+            "generation": 3,
+            "average": 0.44315517445728014,
+            "maximum": 0.4785825340359355,
+            "minimum": 0.39797942395721564
+        },
+        {
+            "generation": 4,
+            "average": 0.4571044380719401,
+            "maximum": 0.4785825340359355,
+            "minimum": 0.4241309919014666
+        },
+        {
+            "generation": 5,
+            "average": 0.4660958518833997,
+            "maximum": 0.47975755661949465,
+            "minimum": 0.39241777084068447
+        },
+        {
+            "generation": 6,
+            "average": 0.47274983102586965,
+            "maximum": 0.4798737006380777,
+            "minimum": 0.43307827542192073
+        },
+        {
+            "generation": 7,
+            "average": 0.47516967310226654,
+            "maximum": 0.4820493039417298,
+            "minimum": 0.4424848117491888
+        },
+        {
+            "generation": 8,
+            "average": 0.47740155947470175,
+            "maximum": 0.4845172998121647,
+            "minimum": 0.4254977489023699
+        },
+        {
+            "generation": 9,
+            "average": 0.47818722698018634,
+            "maximum": 0.4845172998121647,
+            "minimum": 0.4068274043417814
+        },
+        {
+            "generation": 10,
+            "average": 0.48037873152916044,
+            "maximum": 0.4845172998121647,
+            "minimum": 0.3932725262930009
+        },
+        {
+            "generation": 11,
+            "average": 0.48111925409658846,
+            "maximum": 0.4853969294417943,
+            "minimum": 0.42631882258929726
+        },
+        {
+            "generation": 12,
+            "average": 0.4812005315194817,
+            "maximum": 0.4859256750863936,
+            "minimum": 0.4314847149625067
+        },
+        {
+            "generation": 13,
+            "average": 0.48248025632268216,
+            "maximum": 0.4862236490185139,
+            "minimum": 0.4461870313904328
+        },
+        {
+            "generation": 14,
+            "average": 0.48267259646334554,
+            "maximum": 0.4862236490185139,
+            "minimum": 0.4291720617169266
+        },
+        {
+            "generation": 15,
+            "average": 0.48320149777319193,
+            "maximum": 0.48647781084584646,
+            "minimum": 0.43055433684920175
+        },
+        {
+            "generation": 16,
+            "average": 0.4812670618782377,
+            "maximum": 0.4868125314549573,
+            "minimum": 0.39272616547224987
+        },
+        {
+            "generation": 17,
+            "average": 0.4837627960052219,
+            "maximum": 0.48722248757832803,
+            "minimum": 0.42515693073228344
+        },
+        {
+            "generation": 18,
+            "average": 0.4812876871202045,
+            "maximum": 0.48727939814743376,
+            "minimum": 0.3773482457406716
+        },
+        {
+            "generation": 19,
+            "average": 0.48177124628912943,
+            "maximum": 0.48727939814743376,
+            "minimum": 0.42991054410175045
+        },
+        {
+            "generation": 20,
+            "average": 0.48433411286868805,
+            "maximum": 0.48727939814743376,
+            "minimum": 0.44850549183694205
+        },
+        {
+            "generation": 21,
+            "average": 0.47966702034062003,
+            "maximum": 0.48727939814743376,
+            "minimum": 0.3922238103296508
+        },
+        {
+            "generation": 22,
+            "average": 0.4828025769446979,
+            "maximum": 0.48728346318808413,
+            "minimum": 0.357059821427857
+        },
+        {
+            "generation": 23,
+            "average": 0.4819853977118937,
+            "maximum": 0.48728346318808413,
+            "minimum": 0.41185547247960563
+        },
+        {
+            "generation": 24,
+            "average": 0.48325260033481277,
+            "maximum": 0.4875476908303606,
+            "minimum": 0.3567993362039572
+        },
+        {
+            "generation": 25,
+            "average": 0.48185944476635234,
+            "maximum": 0.4876289916433687,
+            "minimum": 0.3954935870750373
+        },
+        {
+            "generation": 26,
+            "average": 0.48403785286739753,
+            "maximum": 0.48763305668401913,
+            "minimum": 0.39774774890236986
+        },
+        {
+            "generation": 27,
+            "average": 0.4837794779964465,
+            "maximum": 0.48758369547612135,
+            "minimum": 0.39548797344747244
+        },
+        {
+            "generation": 28,
+            "average": 0.48458846383332865,
+            "maximum": 0.4875877605167717,
+            "minimum": 0.4483430837842901
+        },
+        {
+            "generation": 29,
+            "average": 0.4826465039836707,
+            "maximum": 0.48760402067937336,
+            "minimum": 0.4298390187436397
+        },
+        {
+            "generation": 30,
+            "average": 0.4819315847198947,
+            "maximum": 0.48760402067937336,
+            "minimum": 0.41398968334552383
+        },
+        {
+            "generation": 31,
+            "average": 0.48444470375138265,
+            "maximum": 0.48760402067937336,
+            "minimum": 0.4295115893979177
+        },
+        {
+            "generation": 32,
+            "average": 0.4835043158787539,
+            "maximum": 0.48760402067937336,
+            "minimum": 0.43191789988959406
+        },
+        {
+            "generation": 33,
+            "average": 0.48454434765704796,
+            "maximum": 0.48760402067937336,
+            "minimum": 0.43270709849586586
+        },
+        {
+            "generation": 34,
+            "average": 0.4824282584842514,
+            "maximum": 0.487674029712797,
+            "minimum": 0.39420129129493664
+        },
+        {
+            "generation": 35,
+            "average": 0.4821374378944979,
+            "maximum": 0.487674029712797,
+            "minimum": 0.39325800829067803
+        },
+        {
+            "generation": 36,
+            "average": 0.484532913923663,
+            "maximum": 0.487674029712797,
+            "minimum": 0.4127770107426073
+        },
+        {
+            "generation": 37,
+            "average": 0.48610025164465914,
+            "maximum": 0.4876780947534474,
+            "minimum": 0.43141731916950116
+        },
+        {
+            "generation": 38,
+            "average": 0.4841691016575641,
+            "maximum": 0.4876780947534474,
+            "minimum": 0.3957191000444527
+        },
+        {
+            "generation": 39,
+            "average": 0.48338744716988835,
+            "maximum": 0.4876780947534474,
+            "minimum": 0.41392799796676527
+        },
+        {
+            "generation": 40,
+            "average": 0.48315270115427333,
+            "maximum": 0.4876780947534474,
+            "minimum": 0.4481688354941881
+        }
+    ]
+}

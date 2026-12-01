@@ -1,0 +1,7 @@
+feature,before,after,difference
+daily_social_media_time,4.5,3.97,-0.53
+number_of_notifications,70.0,64.0,-6.0
+sleep_hours,5.5,7.0,1.5
+screen_time_before_sleep,2.0,1.49,-0.51
+breaks_during_work,2.0,3.0,1.0
+weekly_offline_hours,8.0,8.26,0.26
