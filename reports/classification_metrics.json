@@ -8,17 +8,25 @@
             "classifier__n_neighbors": 15,
             "classifier__p": 1,
             "classifier__weights": "distance"
-        }
+        },
+        "cv_f1_macro": 0.646001426657877
     },
     "decision_tree": {
-        "accuracy": 0.7204631807490501,
-        "precision_macro": 0.7426159249060319,
-        "recall_macro": 0.7074791485591513,
-        "f1_macro": 0.7183421879132311,
+        "accuracy": 0.7229962004704179,
+        "precision_macro": 0.7277079285456473,
+        "recall_macro": 0.7252684414814129,
+        "f1_macro": 0.726362277719686,
         "best_params": {
-            "classifier__criterion": "entropy",
-            "classifier__max_depth": 3,
+            "classifier__criterion": "gini",
+            "classifier__max_depth": 2,
             "classifier__min_samples_leaf": 5
-        }
+        },
+        "cv_f1_macro": 0.7284982136921642
+    },
+    "dummy": {
+        "accuracy": 0.47566491767685903,
+        "precision_macro": 0.158554972558953,
+        "recall_macro": 0.3333333333333333,
+        "f1_macro": 0.21489292136668303
     }
 }

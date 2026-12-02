@@ -20,8 +20,8 @@ def train_decision_tree(X_train, y_train):
 
     parameters = {
         "classifier__criterion": ["gini", "entropy"],
-        "classifier__max_depth": [3, 5, 8, 12],
-        "classifier__min_samples_leaf": [5, 10, 20]
+        "classifier__max_depth": [2, 3, 4, 5, 8, 12],
+        "classifier__min_samples_leaf": [5, 20, 50, 100, 300]
     }
 
     search = GridSearchCV(
@@ -34,4 +34,4 @@ def train_decision_tree(X_train, y_train):
 
     search.fit(X_train, y_train)
 
-    return search.best_estimator_, search.best_params_
+    return search.best_estimator_, search.best_params_, float(search.best_score_)

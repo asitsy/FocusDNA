@@ -10,6 +10,7 @@ from src.focus_config import (
     TARGET,
     CLASS_TARGET,
     BEHAVIOR_FEATURES,
+    CLUSTER_FEATURES,
     LOW_THRESHOLD,
     HIGH_THRESHOLD,
     RANDOM_STATE,
@@ -68,7 +69,7 @@ def create_preprocessor(scale=True):
 
 def prepare_clustering_data():
     df = load_dataset()
-    return prepare_features(df)
+    return prepare_features(df)[CLUSTER_FEATURES]
 
 
 if __name__ == "__main__":

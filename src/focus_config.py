@@ -38,6 +38,12 @@ BEHAVIOR_FEATURES = [
     "job_satisfaction_score"
 ]
 
+CLUSTER_FEATURES = [
+    "daily_social_media_time",
+    "number_of_notifications",
+    "screen_time_before_sleep",
+]
+
 OPTIMIZABLE_FEATURES = {
     "daily_social_media_time": (0.0, 6.0),
     "number_of_notifications": (30, 90),

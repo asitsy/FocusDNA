@@ -1,6 +1,7 @@
 import numpy as np
 
 from src.focus_preprocessing import prepare_clustering_data
+from src.focus_config import CLUSTER_FEATURES
 
 from src.clustering.kmeans import (
     create_kmeans_model,
@@ -21,6 +22,7 @@ def test_clustering_dataset():
 
     assert len(X) == 30000
     assert "actual_productivity_score" not in X.columns
+    assert list(X.columns) == CLUSTER_FEATURES
 
 
 def test_kmeans_training():

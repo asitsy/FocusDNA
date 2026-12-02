@@ -17,6 +17,7 @@ from sklearn.metrics import (
 )
 
 from sklearn.tree import plot_tree, export_text
+from sklearn.dummy import DummyClassifier
 
 from src.focus_config import (
     ARTIFACTS_DIR,
@@ -114,7 +115,7 @@ def main():
 
     print("Training KNN...", flush=True)
 
-    knn, knn_params = train_knn(X_train, y_train)
+    knn, knn_params, knn_cv = train_knn(X_train, y_train)
 
     joblib.dump(
         knn,
@@ -126,10 +127,11 @@ def main():
     )
 
     results["knn"]["best_params"] = knn_params
+    results["knn"]["cv_f1_macro"] = knn_cv
 
     print("\nTraining Decision Tree...", flush=True)
 
-    tree, tree_params = train_decision_tree(
+    tree, tree_params, tree_cv = train_decision_tree(
         X_train, y_train
     )
 
@@ -143,6 +145,10 @@ def main():
     )
 
     results["decision_tree"]["best_params"] = tree_params
+    results["decision_tree"]["cv_f1_macro"] = tree_cv
+
+    dummy = DummyClassifier(strategy="most_frequent").fit(X_train, y_train)
+    results["dummy"] = evaluate(dummy, X_test, y_test, "dummy")
 
     classifier = tree.named_steps["classifier"]
 

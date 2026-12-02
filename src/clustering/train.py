@@ -8,6 +8,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from sklearn.decomposition import PCA
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import silhouette_score
 
 from src.focus_config import (
     ARTIFACTS_DIR,
@@ -15,7 +17,9 @@ from src.focus_config import (
     RANDOM_STATE
 )
 
-from src.focus_preprocessing import prepare_clustering_data
+from src.focus_preprocessing import (
+    prepare_clustering_data, load_dataset, prepare_features
+)
 
 from src.clustering.kmeans import (
     find_optimal_clusters,
@@ -33,7 +37,15 @@ def main():
     print("Dataset shape:", X.shape)
     print("Searching for optimal K...", flush=True)
 
-    best_k, metrics = find_optimal_clusters(X)
+    development, test = train_test_split(
+        X, test_size=0.2, random_state=RANDOM_STATE
+    )
+    train, validation = train_test_split(
+        development, test_size=0.25, random_state=RANDOM_STATE
+    )
+    best_k, metrics = find_optimal_clusters(
+        train, X_validation=validation
+    )
 
     print("\nCLUSTERING METRICS:")
     print(metrics.to_string(index=False))
@@ -44,7 +56,28 @@ def main():
         index=False
     )
 
-    model = train_kmeans(X, best_k)
+    model = train_kmeans(development, best_k)
+    test_transformed = model.named_steps["preprocessing"].transform(test)
+    test_labels = model.predict(test)
+    test_silhouette = silhouette_score(
+        test_transformed, test_labels, sample_size=3000,
+        random_state=RANDOM_STATE
+    )
+
+    # Compare against the original 13-feature representation on the same split.
+    full = prepare_features(load_dataset())
+    baseline = train_kmeans(full.loc[development.index], 3)
+    baseline_test = full.loc[test.index]
+    baseline_transformed = baseline.named_steps["preprocessing"].transform(baseline_test)
+    baseline_labels = baseline.predict(baseline_test)
+    baseline_silhouette = silhouette_score(
+        baseline_transformed, baseline_labels, sample_size=3000,
+        random_state=RANDOM_STATE
+    )
+    common_space_silhouette = silhouette_score(
+        baseline_transformed, test_labels, sample_size=3000,
+        random_state=RANDOM_STATE
+    )
 
     joblib.dump(
         model,
@@ -67,7 +100,8 @@ def main():
     ].transform(X)
 
     pca = PCA(n_components=2)
-    coordinates = pca.fit_transform(transformed)
+    pca.fit(model.named_steps["preprocessing"].transform(development))
+    coordinates = pca.transform(transformed)
 
     joblib.dump(
         pca,
@@ -105,7 +139,7 @@ def main():
     )
     plt.axvline(best_k, linestyle="--", label="Best K")
     plt.xlabel("Number of clusters")
-    plt.ylabel("Silhouette Score")
+    plt.ylabel("Validation Silhouette Score")
     plt.title("Silhouette Analysis")
     plt.legend()
     plt.tight_layout()
@@ -179,6 +213,13 @@ def main():
         "best_k": best_k,
         "samples": len(X),
         "features": len(X.columns),
+        "feature_names": list(X.columns),
+        "training_samples": len(train),
+        "validation_samples": len(validation),
+        "test_samples": len(test),
+        "test_silhouette": float(test_silhouette),
+        "baseline_13_features_test_silhouette": float(baseline_silhouette),
+        "new_labels_in_original_space_silhouette": float(common_space_silhouette),
         "pca_explained_variance": float(
             pca.explained_variance_ratio_.sum()
         ),

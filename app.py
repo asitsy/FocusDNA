@@ -511,7 +511,8 @@ ORDER BY DESC(?weight)
 
 with clusters:
 
-    st.header("Behavioral archetypes")
+    st.header("Digital activity profiles")
+    st.caption("Clustering uses social media time, daily notifications and screen time before sleep.")
 
     projection = load_projection().copy()
 
@@ -713,7 +714,7 @@ with models:
 
     metrics = []
 
-    for name in ["knn", "decision_tree"]:
+    for name in ["knn", "decision_tree", "dummy"]:
 
         row = {"Model": name}
 
@@ -753,9 +754,8 @@ with models:
     st.plotly_chart(fig, use_container_width=True)
 
     st.caption(
-        "These metrics were calculated on the held-out "
-        "test dataset. Model selection based on these results "
-        "is exploratory."
+        "Accuracy, precision, recall and F1 Macro are test-set metrics. "
+        "Model selection uses training cross-validation F1 Macro."
     )
 
     st.subheader("Confusion matrices")

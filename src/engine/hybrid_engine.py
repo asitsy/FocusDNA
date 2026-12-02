@@ -76,7 +76,7 @@ class FocusDNAEngine:
     def get_best_model_name(self):
         return max(
             ["knn", "decision_tree"],
-            key=lambda name: self.metrics[name]["f1_macro"]
+            key=lambda name: self.metrics[name]["cv_f1_macro"]
         )
 
     def classify(self, user):
@@ -108,7 +108,7 @@ class FocusDNAEngine:
         }
 
     def identify_cluster(self, user):
-        X = self.prepare_input(user)
+        X = self.prepare_input(user)[list(self.kmeans.feature_names_in_)]
 
         cluster = int(self.kmeans.predict(X)[0])
 

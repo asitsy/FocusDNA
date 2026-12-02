@@ -23,16 +23,18 @@ def create_kmeans_model(n_clusters=4):
     ])
 
 
-def find_optimal_clusters(X, min_k=2, max_k=8):
+def find_optimal_clusters(X, min_k=2, max_k=8, X_validation=None):
+    evaluation = X if X_validation is None else X_validation
     results = []
 
     for k in range(min_k, max_k + 1):
         model = create_kmeans_model(k)
-        labels = model.fit_predict(X)
+        model.fit(X)
+        labels = model.predict(evaluation)
 
         transformed = model.named_steps[
             "preprocessing"
-        ].transform(X)
+        ].transform(evaluation)
 
         results.append({
             "k": k,
@@ -42,7 +44,7 @@ def find_optimal_clusters(X, min_k=2, max_k=8):
             "silhouette": float(silhouette_score(
                 transformed,
                 labels,
-                sample_size=min(3000, len(X)),
+                sample_size=min(3000, len(evaluation)),
                 random_state=RANDOM_STATE
             )),
             "davies_bouldin": float(

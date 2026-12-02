@@ -31,4 +31,4 @@ def train_knn(X_train, y_train):
 
     search.fit(X_train, y_train)
 
-    return search.best_estimator_, search.best_params_
+    return search.best_estimator_, search.best_params_, float(search.best_score_)
