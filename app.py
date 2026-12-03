@@ -1,3 +1,4 @@
+import json
 import pandas as pd
 import streamlit as st
 import plotly.express as px
@@ -8,6 +9,7 @@ from src.focus_config import REPORTS_DIR
 from src.knowledge.facts import UserFacts
 from src.knowledge.ontology import FocusOntology
 from src.engine.hybrid_engine import FocusDNAEngine
+from src.engine.diagnostics import best_ablation_rows
 
 
 st.set_page_config(
@@ -186,13 +188,14 @@ st.caption(
 
 st.divider()
 
-overview, analysis, knowledge, clusters, optimization, models = st.tabs([
+overview, analysis, knowledge, clusters, optimization, models, diagnostics = st.tabs([
     "Overview",
     "Analysis",
     "Knowledge",
     "Clusters",
     "Optimization",
-    "Models"
+    "Models",
+    "Diagnostics"
 ])
 
 
@@ -215,8 +218,8 @@ with overview:
     )
 
     c3.metric(
-        "Behavioral cluster",
-        clustering["cluster_id"]
+        "Digital activity cluster",
+        clustering["cluster_name"]
     )
 
     c4.metric(
@@ -516,7 +519,10 @@ with clusters:
 
     projection = load_projection().copy()
 
-    projection["cluster"] = projection["cluster"].astype(str)
+    projection["Digital profile"] = projection["cluster"].map(engine.cluster_names)
+    projection["Digital profile"] = projection["Digital profile"].fillna(
+        projection["cluster"].astype(str)
+    )
 
     sample = projection.sample(
         n=min(6000, len(projection)),
@@ -527,7 +533,7 @@ with clusters:
         sample,
         x="PC1",
         y="PC2",
-        color="cluster",
+        color="Digital profile",
         opacity=0.45,
         color_discrete_sequence=px.colors.qualitative.Pastel
     )
@@ -554,7 +560,7 @@ with clusters:
     st.plotly_chart(fig, use_container_width=True)
 
     st.subheader(
-        f"Your cluster: {clustering['cluster_id']}"
+        f"Your cluster: {clustering['cluster_name']}"
     )
 
     profile = pd.DataFrame(
@@ -577,6 +583,15 @@ with clusters:
         "Cluster membership is not a diagnosis "
         "or a validated personality type."
     )
+
+    summary_path = REPORTS_DIR / "clustering_summary.json"
+    if summary_path.exists():
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        a, b, c = st.columns(3)
+        a.metric("Selected K", summary["best_k"])
+        b.metric("Test silhouette", f"{summary['test_silhouette']:.4f}")
+        c.metric("PCA variance (2D)", f"{summary['pca_explained_variance']:.2%}")
+        st.caption("Cluster names are descriptive, based on relative group means, not validated personality types.")
 
     c1, c2 = st.columns(2)
 
@@ -655,6 +670,14 @@ with optimization:
             delta=f"{after['risk_score'] - before['risk_score']:.1f}",
             delta_color="inverse"
         )
+
+        st.subheader("Predicted productivity (normalized class expectation)")
+
+        a, b = st.columns(2)
+        a.metric("Before", f"{before['productivity_score']:.4f}")
+        b.metric("After", f"{after['productivity_score']:.4f}")
+        if abs(after["productivity_score"] - before["productivity_score"]) < 1e-8:
+            st.info("The predicted productivity score did not change. Any fitness improvement comes from the other objective terms.")
 
         st.subheader("Suggested behavioral changes")
 
@@ -800,6 +823,73 @@ with models:
 
         with st.expander("Learned decision rules"):
             st.code(rules_path.read_text(encoding="utf-8"))
+
+
+# Model diagnostics
+
+with diagnostics:
+    st.header("Model diagnostics & limitations")
+    st.caption("Stored experimental results; no models are retrained in this view.")
+
+    st.subheader("01 / Decision Tree ablation study")
+    ablation_path = REPORTS_DIR / "tree_ablation.csv"
+    if ablation_path.exists():
+        ablation = pd.read_csv(ablation_path)
+        selected = best_ablation_rows(ablation)
+        fig = px.bar(
+            selected, x="features", y=["cv_f1_macro", "test_f1_macro"],
+            barmode="group", color_discrete_sequence=["#9275C1", "#80B5A2"],
+            labels={"features": "Feature set", "value": "F1 Macro", "variable": "Evaluation"},
+        )
+        fig.update_layout(yaxis_range=[0, 1])
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(selected[["features", "depth", "min_samples_leaf", "criterion", "cv_f1_macro", "test_f1_macro", "test_accuracy", "used_features"]].round(4), hide_index=True)
+        st.caption("The configuration for each feature set is selected by training CV F1 Macro within the ablation grid. The dummy baseline uses the majority class. The ablation grid can differ from the main training grid.")
+        with st.expander("All ablation experiments"):
+            st.dataframe(ablation.round(4), hide_index=True)
+    else:
+        st.info("Run python -m src.classification.diagnostics to generate the ablation report.")
+
+    tree = engine.decision_tree.named_steps["classifier"]
+    importance = pd.DataFrame({
+        "Feature": list(engine.decision_tree.feature_names_in_),
+        "Importance": tree.feature_importances_,
+    }).sort_values("Importance", ascending=True)
+    st.subheader("Learned feature importance")
+    fig = px.bar(importance, x="Importance", y="Feature", orientation="h", color_discrete_sequence=["#9275C1"])
+    fig.update_layout(height=470, xaxis_range=[0, 1])
+    st.plotly_chart(fig, use_container_width=True)
+    used = importance[importance["Importance"] > 0]
+    st.write(f"Features used in splits: {len(used)} / {len(importance)}")
+    if len(used) == 1:
+        st.warning(f"The trained tree uses only {used.iloc[0]['Feature']}. Changing other features cannot change its prediction. This may indicate a proxy feature or limited predictive signal, but does not by itself prove target leakage.")
+
+    st.subheader("02 / Clustering evaluation")
+    summary_path = REPORTS_DIR / "clustering_summary.json"
+    if summary_path.exists():
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        comparison = pd.DataFrame({
+            "Evaluation space": ["Original model / 13 features", "New model / 3 digital features", "New labels / original space"],
+            "Silhouette": [summary["baseline_13_features_test_silhouette"], summary["test_silhouette"], summary["new_labels_in_original_space_silhouette"]],
+        })
+        fig = px.bar(comparison, x="Evaluation space", y="Silhouette", color_discrete_sequence=["#9275C1"])
+        fig.update_layout(yaxis_range=[-1, 1])
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(comparison.round(4), hide_index=True)
+        st.caption("Scores in different feature spaces are not directly comparable as evidence of improvement of the full behavioral model. The new groups describe digital activity only; their separation remains limited.")
+        st.write(f"Training / validation / test: {summary['training_samples']:,} / {summary['validation_samples']:,} / {summary['test_samples']:,}")
+        st.write(f"Selected K: {summary['best_k']} (validation silhouette); two-component PCA variance: {summary['pca_explained_variance']:.2%}.")
+        st.dataframe(pd.DataFrame(summary["metrics"]).round(4), hide_index=True)
+
+    st.subheader("03 / Scientific limitations")
+    st.markdown("""
+- The dataset does not establish causal relationships between habits and productivity.
+- Job satisfaction may act as a proxy for the target; its provenance must be verified before real-world use.
+- Repeated experiments on the existing test split are exploratory; independent external validation is still required.
+- Cluster labels describe relative group means, not personality or health categories.
+- Expert rules and their weights are illustrative, not clinically validated.
+- Genetic optimization improves the defined fitness function, not necessarily actual productivity.
+    """)
 
 
 # Footer

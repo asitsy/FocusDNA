@@ -10,6 +10,7 @@ from src.focus_config import (
     BEHAVIOR_FEATURES
 )
 
+from src.engine.diagnostics import describe_cluster_names
 from src.knowledge.expert_system import ExpertSystem
 from src.optimization.genetic_algorithm import optimize_profile
 
@@ -46,6 +47,8 @@ class FocusDNAEngine:
             REPORTS_DIR / "cluster_profiles.csv",
             index_col="cluster"
         )
+
+        self.cluster_names = describe_cluster_names(self.cluster_profiles)
 
         with open(
             REPORTS_DIR / "classification_metrics.json"
@@ -126,7 +129,7 @@ class FocusDNAEngine:
 
         return {
             "cluster_id": cluster,
-            "cluster_name": f"Behavioral Profile {cluster}",
+            "cluster_name": self.cluster_names[cluster],
             "profile": profile,
             "pca_coordinates": {
                 "PC1": float(coordinates[0]),

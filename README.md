@@ -1,186 +1,105 @@
-# Social Media vs Productivity – Machine Learning Project
+# FocusDNA
 
-## 📌 Opis projektu
-Celem projektu jest analiza wpływu korzystania z mediów społecznościowych na produktywność człowieka
-oraz zbudowanie modelu uczenia maszynowego przewidującego rzeczywisty poziom produktywności
-na podstawie danych demograficznych, behawioralnych i zawodowych.
+Hybrydowy system sztucznej inteligencji do analizy nawyków cyfrowych, klasyfikacji produktywności i optymalizacji scenariuszy behawioralnych.
 
-Projekt został wykonany w ramach modułu **Uczenie maszynowe w Python**.
+Projekt zaliczeniowy — Sztuczna inteligencja, Informatyka, Collegium Da Vinci. Autorka rozszerzenia FocusDNA: Anastasiia Tsyban.
 
-Dataset:  
-https://www.kaggle.com/datasets/mahdimashayekhi/social-media-vs-productivity
+## Funkcjonalność
 
----
+- Reprezentacja wiedzy: `UserFacts`, fakty pierwotne i pochodne.
+- System ekspertowy: osiem ważonych reguł, indeks obciążenia i rekomendacje.
+- Ontologia RDF/OWL oraz zapytania SPARQL.
+- KNN i drzewo decyzyjne: trzy klasy produktywności, porównanie z klasyfikatorem bazowym.
+- K-Means: segmentacja aktywności cyfrowej i wizualizacja PCA.
+- Algorytm genetyczny: optymalizacja zdefiniowanej funkcji przystosowania.
+- Streamlit: Overview, Analysis, Knowledge, Clusters, Optimization, Models, Diagnostics.
 
-## 🧠 Problem badawczy
-Czy na podstawie:
-- czasu spędzanego w mediach społecznościowych,
-- liczby powiadomień,
-- poziomu stresu,
-- snu, pracy i przerw,
-- satysfakcji zawodowej
+## Uruchomienie lokalne
 
-można **przewidzieć rzeczywistą produktywność użytkownika** (`actual_productivity_score`)?
+Wymagany jest Python 3.13 (środowisko autorki: 3.13.5). Uruchamiaj polecenia z katalogu głównego projektu. Zalecane jest osobne środowisko:
 
-Jest to problem **regresji**.
+```bash
+python -m venv .venv
+# macOS / Linux:
+source .venv/bin/activate
+# Windows PowerShell (zamiast poprzedniego polecenia):
+# .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-release.txt
+python -m pip check
+```
 
----
+Plik `requirements-release.txt` zawiera bezpośrednie zależności w wersjach zapisanych w środowisku autorki. `requirements-lock.txt`, jeżeli dołączony, jest zapisem pełnego środowiska macOS, a nie uniwersalnym plikiem instalacyjnym.
 
-## 📂 Struktura projektu
+Jeżeli katalog `artifacts/` zawiera cztery modele wygenerowane lokalnie i pochodzące z zaufanego źródła, można od razu uruchomić aplikację:
 
-# Social Media vs Productivity – Machine Learning Project
+```bash
+python -m streamlit run app.py --server.address 127.0.0.1
+```
 
-## 📌 Opis projektu
-Celem projektu jest analiza wpływu korzystania z mediów społecznościowych na produktywność człowieka
-oraz zbudowanie modelu uczenia maszynowego przewidującego rzeczywisty poziom produktywności
-na podstawie danych demograficznych, behawioralnych i zawodowych.
+Otwórz http://localhost:8501. Nie używaj `streamlit hello` ani `stream_app.py` — ten drugi plik należy do projektu bazowego.
 
-Projekt został wykonany w ramach modułu **Uczenie maszynowe w Python**.
+### Odtworzenie modeli po sklonowaniu repozytorium
 
-Dataset:  
-https://www.kaggle.com/datasets/mahdimashayekhi/social-media-vs-productivity
+Modele binarne nie są wersjonowane w Git. W świeżej kopii repozytorium wykonaj:
 
----
+```bash
+python -m src.classification.train
+python -m src.classification.diagnostics
+python -m src.clustering.train
+python -m src.optimization.run
+python -m src.knowledge.ontology
+python -m streamlit run app.py --server.address 127.0.0.1
+```
 
-## 🧠 Problem badawczy
-Czy na podstawie:
-- czasu spędzanego w mediach społecznościowych,
-- liczby powiadomień,
-- poziomu stresu,
-- snu, pracy i przerw,
-- satysfakcji zawodowej
+Trenowanie wykorzystuje lokalny plik CSV i nie wymaga płatnego API. Raporty mogą zostać nadpisane przez ponowne eksperymenty. Nie wczytuj plików `.joblib` z niezaufanych źródeł.
 
-można **przewidzieć rzeczywistą produktywność użytkownika** (`actual_productivity_score`)?
+### Testowanie
 
-Jest to problem **regresji**.
+```bash
+python -m pytest tests/ -v
+```
 
----
+Testy integracyjne optymalizacji i silnika wymagają wcześniej wygenerowanych modeli. W katalogu `tests/` są również zachowane testy projektu bazowego.
 
-## 📂 Struktura projektu
+## Wyniki zapisane w repozytorium
 
-├── data/
-│ └── social_media_vs_productivity.csv
+| Model | Accuracy | F1 Macro | CV F1 Macro |
+|---|---:|---:|---:|
+| Dummy (most frequent) | 47,57% | 21,49% | — |
+| KNN | 67,07% | 65,53% | 64,60% |
+| Decision Tree | 72,30% | 72,64% | 72,85% |
+
+K-Means: 4 klastry, testowy Silhouette Score 0,2389 w przestrzeni trzech cech cyfrowych; PCA (2 składowe) wyjaśnia 67,28% wariancji w tej reprezentacji.
+
+Przykład optymalizacji: fitness 0,3162 → 0,4933; indeks reguł 93,75 → 31,25; znormalizowany wynik klasyfikatora 0,4957 → 0,4957. Są to wartości modelowe, nie pomiar rzeczywistej poprawy produktywności.
+
+## Struktura
+
+```text
+FocusDNA/
+├── app.py                     # Aplikacja Streamlit
+├── data/                      # Zbiór danych
 ├── src/
-│ ├── config.py
-│ ├── data_loads.py
-│ ├── eda.py
-│ ├── preprocessing.py
-│ ├── models.py
-│ ├── evaluation.py
-│ └── init.py
+│   ├── knowledge/             # Fakty, reguły, ontologia
+│   ├── classification/        # KNN, drzewo, baseline, diagnostyka
+│   ├── clustering/            # K-Means, metryki, PCA
+│   ├── optimization/          # Funkcja fitness, algorytm genetyczny
+│   ├── engine/                # Integracja i interpretacja
+│   ├── focus_config.py
+│   └── focus_preprocessing.py
+├── ontology/                  # RDF/OWL
+├── reports/                   # Wyniki i wykresy
 ├── tests/
-│ ├── test_data_loads.py
-│ ├── test_preprocessing.py
-│ ├── test_models.py
-│ └── test_evaluation.py
-├── README.md
-└── requirements.txt
+├── artifacts/                 # Generowane lokalnie modele
+└── docs/project_description.md
+```
 
----
+## Ograniczenia
 
-## ⚙️ Opis plików
+Drzewo wybrane na podstawie CV korzysta wyłącznie z `job_satisfaction_score`. Ablation study potwierdza ograniczony sygnał predykcyjny innych cech w tym zbiorze. Nie ustalono pochodzenia tej zmiennej na tyle dokładnie, aby wykluczyć proxy targetu. Wyniki nie dowodzą przyczynowości; powtórne eksperymenty na tym samym podziale są eksploracyjne. Klastry opisują aktywność cyfrową, a nie osobowość. Reguły i fitness są założeniami prototypu. Szczegóły: [opis projektu](docs/project_description.md).
 
-### `config.py`
-Plik konfiguracyjny zawierający:
-- ścieżkę do danych (`DATA_PATH`)
-- listę cech numerycznych i kategorycznych
-- nazwę zmiennej docelowej (`TARGET_COLUMN`)
+## Źródła i autorstwo
 
-Pozwala centralnie zarządzać strukturą danych bez zmieniania logiki programu.
+Dane: [Social Media vs Productivity — Kaggle](https://www.kaggle.com/datasets/mahdimashayekhi/social-media-vs-productivity). Przed dalszą publiczną dystrybucją należy zweryfikować warunki licencji zbioru.
 
----
-
-### `data_loads.py`
-Odpowiada za:
-- wczytanie danych z pliku CSV
-- walidację istnienia pliku
-- sprawdzenie, czy dataset nie jest pusty
-
----
-
-### `eda.py` (Exploratory Data Analysis)
-Wstępna analiza danych:
-- podstawowe informacje o zbiorze (`shape`, `dtypes`)
-- liczba brakujących wartości
-- statystyki opisowe cech numerycznych
-- macierz korelacji
-- rozkład zmiennej docelowej
-
-Ten etap pozwala **zrozumieć dane przed modelowaniem**.
-
----
-
-### `preprocessing.py`
-Przygotowanie danych do uczenia maszynowego:
-- podział na zbiór treningowy i testowy
-- imputacja brakujących wartości
-- normalizacja danych numerycznych
-- kodowanie cech kategorycznych (One-Hot Encoding)
-- zastosowanie `Pipeline` i `ColumnTransformer`
-
-Efektem jest macierz cech gotowa do trenowania modeli.
-
----
-
-### `models.py`
-Definicja i trenowanie modeli:
-
-#### Modele:
-- **Baseline**: `LinearRegression`
-- **Alternatywny**: `Ridge`
-- **Alternatywny z tuningiem**: `Ridge + GridSearchCV`
-- **Zaawansowany**: `RandomForestRegressor + GridSearchCV`
-
-Zastosowano:
-- `GridSearchCV` do fine-tuningu hiperparametrów
-- `dataclass ModelResult` do czytelnego przechowywania wyników modeli
-
----
-
-### `evaluation.py`
-Ocena jakości modeli:
-- RMSE (Root Mean Squared Error)
-- MAE (Mean Absolute Error)
-- R² score
-
-Możliwość porównania wielu modeli w formie tabeli.
-
----
-
-### `tests/`
-Testy jednostkowe (`pytest`) sprawdzające:
-- poprawne wczytanie danych
-- działanie preprocessing
-- trenowanie modeli
-- zwracanie metryk
-
-Testy zapewniają poprawność i stabilność rozwiązania.
-
----
-
-## 📊 Wyniki
-Modele są porównywane na podstawie błędu RMSE.
-Najlepsze rezultaty osiąga model:
-- **RandomForestRegressor (tuned)**
-
-Fine-tuning znacząco poprawia jakość predykcji względem modelu bazowego.
-
----
-
-## 🛠 Technologie
-- Python 3.x
-- pandas, numpy
-- scikit-learn
-- matplotlib, seaborn
-- pytest
-
----
-
-## 👤 Autor
-
-Anastasiia Tsyban @: anasta.tsyban@gmail.com
-Volodymyr Poleshko @: volodymyrpoleshko@gmail.com
-
-Projekt wykonany w ramach zajęć akademickich  
-kierunek: Informatyka  
-moduł: Uczenie maszynowe w Python
+FocusDNA rozszerza wcześniejszy projekt [ML-projekt](https://github.com/asitsy/ML-projekt) wykonany przez Anastasiia Tsyban i Volodymyra Poleshko. Zachowano zbiór danych i część infrastruktury oraz historii Git; nowe moduły realizują metody SI opisane powyżej. Ponowne wykorzystanie materiałów podlega zasadom zaliczenia przedmiotu.

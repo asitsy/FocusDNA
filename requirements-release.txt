@@ -1,0 +1,13 @@
+# Direct dependencies from the recorded FocusDNA Python 3.13.5 environment.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+rdflib==7.6.0
+deap==1.4.4
+streamlit==1.67.0
+plotly==7.2.0
+networkx==3.7
+joblib==1.6.0
+pytest==9.2.0
